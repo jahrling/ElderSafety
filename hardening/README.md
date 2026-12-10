@@ -33,9 +33,32 @@ Check `chrome://policy` and `edge://policy`. It:
 
 Undo any time with `browser-policies-remove.reg`.
 
-## 3. Optional: lock down extensions
+## 3. Install ElderSafety for every user and profile
+Once ElderSafety is in the Chrome Web Store and/or Edge Add-ons (see `../docs/publishing.md`), run this
+once from an **administrator** PowerShell in this folder:
+
+```powershell
+.\install-for-all-users.ps1 -ChromeId <Chrome ID> -EdgeId <Edge ID>
+```
+
+- It sets the browsers' force-install policy, so ElderSafety appears in **every Chrome and Edge profile
+  for every Windows user**, updates itself from the store, and has no Remove button.
+- Leave out `-EdgeId` if you only published to Chrome; Edge then installs the Chrome Web Store version.
+- Add `-ConfigUrl <your secret Gist raw link>` to preset the family config everywhere.
+- Undo with the same command plus `-Remove`.
+- If Windows says scripts are disabled, run it once with
+  `powershell -ExecutionPolicy Bypass -File .\install-for-all-users.ps1 -ChromeId <id>`.
+- Afterwards, open `chrome://policy` and `edge://policy`, click **Reload policies**, and restart the
+  browsers. Remove any "Load unpacked" copy so there aren't two.
+
+**Why the store first?** On a home PC (not joined to a company domain), Chrome and Edge only honour the
+force-install policy for store-hosted extensions. A "Load unpacked" folder or a self-hosted file is
+ignored, so until the listing is approved, load it unpacked in each profile by hand.
+
+## 4. Optional: lock down extensions
 `browser-lock-extensions.reg` allows only the extensions you list. Read the comments in the file
-first — anything not listed is disabled.
+first — anything not listed is disabled. Extensions force-installed by `install-for-all-users.ps1`
+are always allowed.
 
 ## Why not paid antivirus?
 See `../docs/anti-malware.md`. Short version: Defender is free, already there, and scores well in
