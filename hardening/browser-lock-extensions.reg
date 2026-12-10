@@ -26,7 +26,8 @@ Windows Registry Editor Version 5.00
 "2"="REPLACE_WITH_EDGE_UBLOCK_ORIGIN_LITE_ID"
 
 ; ---- Optional: force-install ElderSafety and preset the family config URL ----
-; Remove the leading ";" from the lines below to use them.
+; Easier: run install-for-all-users.ps1 as administrator instead (see README.md).
+; Or remove the leading ";" from the lines below to do it by hand.
 ;
 ;[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome\ExtensionInstallForcelist]
 ;"1"="REPLACE_WITH_CHROME_ELDERSAFETY_ID;https://clients2.google.com/service/update2/crx"
